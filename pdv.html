@@ -73,6 +73,13 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visib
 .waiter-mode{display:none}
 .waiter-body{min-height:0;flex:1}
 .waiter-products h3,.waiter-order h3{margin:0 0 10px;font-size:16px}
+.waiter-rodizio{border:1px solid var(--line,#5d4934);border-radius:10px;margin:0 0 12px;padding:8px 10px 10px;min-width:0}
+.waiter-rodizio legend{font-weight:700;padding:0 4px}
+.waiter-rodizio-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.waiter-rodizio-actions button{min-height:48px;white-space:normal;line-height:1.3;padding:6px}
+.mesa-titular{display:block;color:#f5cd7d;font-size:20px;font-weight:800;line-height:1.15;overflow-wrap:anywhere;margin:0 0 10px}
+.mesa-titular small{display:block;color:var(--m);font-size:11px;margin-bottom:4px}
+.waiter-titlebar .mesa-titular{margin:4px 0 0;font:700 17px/1.2 system-ui,sans-serif}
 .waiter-search{width:100%}
 .waiter-product-tools{display:flex;gap:7px;margin:7px 0 10px}
 .waiter-product-tools select{flex:1;min-width:0;min-height:44px;padding:8px 9px}
@@ -110,7 +117,7 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visib
 }
 
 </style></head><body>
-<div id="pdvLogin" class="auth-screen"><div class="auth-box"><h1>LA <span class="brand-gold">SUPREME</span></h1><div style="font-weight:700;font-size:18px">Acesso ao PDV</div><div class="small" style="margin-top:6px">Entre com seu usuário administrativo do Supabase.</div><label>E-mail<input id="pdvEmail" type="email" autocomplete="username" placeholder="seu@email.com"></label><label>Senha<input id="pdvPassword" type="password" autocomplete="current-password" placeholder="Sua senha" onkeydown="if(event.key==='Enter')pdvLogin()"></label><div id="pdvAuthError" class="auth-error"></div><div class="auth-actions"><button class="ok" id="pdvLoginBtn" onclick="pdvLogin()">🔐 Entrar no PDV</button></div><div class="small" style="margin-top:14px;text-align:center">Acesso restrito à equipe autorizada.</div></div></div><div id="pdvApp"><header><div class="h"><h1>LA <span class="gold">SUPREME</span> — PDV</h1></div></header><main class="wrap"><div class="pdv-userbar"><span id="pdvUserEmail"></span><button class="dark" onclick="pdvLogout()">Sair</button></div><div class="tabs"><button class="tab" onclick="location.href='painel.html'">Delivery</button><button class="tab" id="tb" onclick="tab('balcao')">Balcão</button><button class="tab on" id="tm" onclick="tab('mesas')">Mesas</button><button class="tab" id="tc" onclick="tab('caixa')">Caixa</button><button class="tab" id="tr" onclick="tab('relatorios')">Relatórios</button><button class="tab" id="tcu" onclick="tab('cupons')">Cupons</button><button class="tab" id="tcmv" onclick="tab('cmv')">CMV</button></div><div class="store-status-wrap"><span class="store-status-label">Status da loja:</span><button id="storeStatusBtn" class="store-status-btn open" onclick="toggleStoreStatus()">🟢 Aberto agora</button></div><div id="notice" class="notice">Conectando...</div><section id="mesas" aria-label="Atendimento de mesas"><div class="waiter-heading"><div><span class="eyebrow">Atendimento do salão</span><h2>Mesas</h2><div class="small">Escolha uma mesa para atender.</div></div><button class="dark" id="tablesRefresh" onclick="refreshWaiterTables()">↻ Atualizar</button></div><div class="table-controls" role="group" aria-label="Filtrar mesas"><button id="filter-all" aria-pressed="true" onclick="filterWaiterTables('all')">Todas</button><button id="filter-livre" aria-pressed="false" onclick="filterWaiterTables('livre')">Livres</button><button id="filter-ocupada" aria-pressed="false" onclick="filterWaiterTables('ocupada')">Ocupadas</button><input id="tableSearch" type="search" inputmode="numeric" aria-label="Buscar número da mesa" placeholder="Buscar mesa…" oninput="renderTables()"></div><div id="tableCount" class="small" role="status" style="margin-bottom:12px"></div><div id="tables" class="tables"></div></section><section id="balcao" class="hidden"><div class="counter"><div class="card"><h2>Balcão</h2><input id="bq" placeholder="Buscar produto" oninput="renderProducts('b')"><div id="bp" class="products"></div></div><div class="card"><h2>Comanda</h2><div class="field"><input id="bc" placeholder="Cliente (opcional)"></div><div id="bitems"></div><div class="total">Total: <span id="btot">R$ 0,00</span></div><div class="field"><select id="bpay"><option>Pix</option><option>Dinheiro</option><option>Cartão Débito</option><option>Cartão Crédito</option></select></div><div class="actions"><button class="dark" onclick="bCart=[];renderBCart()">Limpar</button><button class="ok" onclick="finishB()">Fechar venda</button></div></div></div></section><section id="caixa" class="hidden"><div id="cashbox" class="card"><h2>Caixa</h2><div class="small">Carregando...</div></div></section><section id="relatorios" class="hidden"><div id="reports" class="card"><h2>Relatórios</h2><div class="small">Carregando...</div></div></section><section id="cupons" class="hidden"><div class="card"><div class="row"><div><h2 style="margin-bottom:3px">Cupons</h2><div class="small">Crie e gerencie os cupons usados no site.</div></div><span class="grow"></span><button class="ok" id="newCouponBtn" onclick="newCoupon()" style="display:none">+ Novo cupom</button></div><div id="couponAuth"></div><div id="couponList"></div></div></section><section id="cmv" class="hidden"><div class="card">
+<div id="pdvLogin" class="auth-screen"><div class="auth-box"><h1>LA <span class="brand-gold">SUPREME</span></h1><div style="font-weight:700;font-size:18px">Acesso ao PDV</div><div class="small" style="margin-top:6px">Entre com seu usuário administrativo do Supabase.</div><label>E-mail<input id="pdvEmail" type="email" autocomplete="username" placeholder="seu@email.com"></label><label>Senha<input id="pdvPassword" type="password" autocomplete="current-password" placeholder="Sua senha" onkeydown="if(event.key==='Enter')pdvLogin()"></label><div id="pdvAuthError" class="auth-error"></div><div class="auth-actions"><button class="ok" id="pdvLoginBtn" onclick="pdvLogin()">🔐 Entrar no PDV</button></div><div class="small" style="margin-top:14px;text-align:center">Acesso restrito à equipe autorizada.</div></div></div><div id="pdvApp"><header><div class="h"><h1>LA <span class="gold">SUPREME</span> — PDV</h1></div></header><main class="wrap"><div class="pdv-userbar"><span id="pdvUserEmail"></span><button class="dark" onclick="pdvLogout()">Sair</button></div><div class="tabs"><button class="tab" onclick="location.href='painel.html'">Delivery</button><button class="tab" id="tb" onclick="tab('balcao')">Balcão</button><button class="tab on" id="tm" onclick="tab('mesas')">Mesas</button><button class="tab" id="tc" onclick="tab('caixa')">Caixa</button><button class="tab" id="tr" onclick="tab('relatorios')">Relatórios</button><button class="tab" id="tcu" onclick="tab('cupons')">Cupons</button><button class="tab" id="tcmv" onclick="tab('cmv')">CMV</button></div><div class="store-status-wrap"><span class="store-status-label">Status da loja:</span><button id="storeStatusBtn" class="store-status-btn open" onclick="toggleStoreStatus()">🟢 Aberto agora</button></div><div id="notice" class="notice">Conectando...</div><section id="mesas" aria-label="Atendimento de mesas"><div class="waiter-heading"><div><span class="eyebrow">Atendimento do salão</span><h2>Mesas</h2><div class="small">Escolha uma mesa para atender.</div></div><button class="dark" id="tablesRefresh" onclick="refreshWaiterTables()">↻ Atualizar</button></div><div class="table-controls" role="group" aria-label="Filtrar mesas"><button id="filter-all" aria-pressed="true" onclick="filterWaiterTables('all')">Todas</button><button id="filter-livre" aria-pressed="false" onclick="filterWaiterTables('livre')">Livres</button><button id="filter-ocupada" aria-pressed="false" onclick="filterWaiterTables('ocupada')">Ocupadas</button><input id="tableSearch" type="search" aria-label="Buscar mesa pelo número ou titular" placeholder="Número da mesa ou titular…" oninput="renderTables()"></div><div id="tableCount" class="small" role="status" style="margin-bottom:12px"></div><div id="tables" class="tables"></div></section><section id="balcao" class="hidden"><div class="counter"><div class="card"><h2>Balcão</h2><input id="bq" placeholder="Buscar produto" oninput="renderProducts('b')"><div id="bp" class="products"></div></div><div class="card"><h2>Comanda</h2><div class="field"><input id="bc" placeholder="Cliente (opcional)"></div><div id="bitems"></div><div class="total">Total: <span id="btot">R$ 0,00</span></div><div class="field"><select id="bpay"><option>Pix</option><option>Dinheiro</option><option>Cartão Débito</option><option>Cartão Crédito</option></select></div><div class="actions"><button class="dark" onclick="bCart=[];renderBCart()">Limpar</button><button class="ok" onclick="finishB()">Fechar venda</button></div></div></div></section><section id="caixa" class="hidden"><div id="cashbox" class="card"><h2>Caixa</h2><div class="small">Carregando...</div></div></section><section id="relatorios" class="hidden"><div id="reports" class="card"><h2>Relatórios</h2><div class="small">Carregando...</div></div></section><section id="cupons" class="hidden"><div class="card"><div class="row"><div><h2 style="margin-bottom:3px">Cupons</h2><div class="small">Crie e gerencie os cupons usados no site.</div></div><span class="grow"></span><button class="ok" id="newCouponBtn" onclick="newCoupon()" style="display:none">+ Novo cupom</button></div><div id="couponAuth"></div><div id="couponList"></div></div></section><section id="cmv" class="hidden"><div class="card">
 <div class="row"><div><h2 style="margin-bottom:3px">CMV & Custos</h2><div class="small">Gestão de insumos, fichas técnicas, margens e preços.</div></div><span class="grow"></span></div>
 <div id="cmvAuth"></div><div id="cmvContent"></div>
 </div></section></main><div id="modal"></div></div>
@@ -273,9 +280,19 @@ async function saveCoupon(id){
 async function toggleCoupon(id,active){try{await couponApi(`coupons?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({active})});await loadCoupons()}catch(e){alert('Não foi possível alterar o cupom. '+e.message)}}
 async function deleteCoupon(id){const c=couponsCache.find(x=>String(x.id)===String(id));if(!confirm(`Excluir o cupom ${c?.code||''}?`))return;try{await couponApi(`coupons?id=eq.${encodeURIComponent(id)}`,{method:'DELETE'});await loadCoupons()}catch(e){alert('Não foi possível excluir o cupom. '+e.message)}}
 
+const mesaTitulares=new Map();
+const mesaBusca=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function mesaTitularNome(comandas){return comandas.map(c=>String(c.cliente_nome??'').trim()).find(Boolean)||''}
+function mesaTitularHTML(nome){return nome?`<span class="mesa-titular"><small>Titular</small>${esc(nome)}</span>`:''}
 async function load(){
   try{
     tabs=await api('mesas?select=*&order=numero.asc');
+    mesaTitulares.clear();
+    const abertas=await api('comandas?tipo=eq.mesa&status=eq.aberta&select=mesa_id,cliente_nome&order=aberta_em.asc,id.asc').catch(()=>[]);
+    for(const c of abertas){
+      const id=String(c.mesa_id),nome=mesaTitularNome([c]);
+      if(nome&&!mesaTitulares.has(id))mesaTitulares.set(id,nome);
+    }
     notice.textContent='🟢 Online — '+tabs.length+' mesas';
     renderTables();
   }catch(e){notice.textContent='Erro ao conectar: '+e.message}
@@ -285,12 +302,12 @@ let waiterFilter='all',waiterCategory='';
 function filterWaiterTables(value){waiterFilter=value;renderTables()}
 async function refreshWaiterTables(){const b=document.getElementById('tablesRefresh');b.disabled=true;b.textContent='Atualizando…';try{await load()}finally{b.disabled=false;b.textContent='↻ Atualizar'}}
 function renderTables(){
-  const q=(document.getElementById('tableSearch')?.value||'').trim();
+  const q=mesaBusca(document.getElementById('tableSearch')?.value);
   const counts={all:tabs.length,livre:tabs.filter(t=>t.status==='livre').length,ocupada:tabs.filter(t=>t.status==='ocupada').length};
   for(const [k,label] of [['all','Todas'],['livre','Livres'],['ocupada','Ocupadas']]){const b=document.getElementById('filter-'+k);b.textContent=label+' · '+counts[k];b.setAttribute('aria-pressed',String(waiterFilter===k))}
-  const visible=tabs.filter(t=>(waiterFilter==='all'||t.status===waiterFilter)&&String(t.numero).includes(q));
+  const visible=tabs.filter(t=>(waiterFilter==='all'||t.status===waiterFilter)&&(String(t.numero).includes(q)||(t.status!=='livre'&&mesaBusca(mesaTitulares.get(String(t.id))).includes(q))));
   document.getElementById('tableCount').textContent=visible.length+' de '+tabs.length+' mesas';
-  tables.innerHTML=visible.map(t=>`<button type="button" class="mesa ${t.status==='livre'?'livre':'ocupada'}" onclick="openWaiterTable(this,'${esc(t.id)}')"><span class="mesa-state">${t.status==='livre'?'Livre':t.status==='ocupada'?'Ocupada':esc(t.status||'Verificar')}</span><b>Mesa ${esc(t.numero)}</b><span class="mesa-link">${t.status==='livre'?'Abrir atendimento +':'Ver comandas →'}</span></button>`).join('')||'<div class="table-empty">Nenhuma mesa encontrada. Altere a busca ou o filtro.</div>';
+  tables.innerHTML=visible.map(t=>`<button type="button" class="mesa ${t.status==='livre'?'livre':'ocupada'}" onclick="openWaiterTable(this,'${esc(t.id)}')"><span class="mesa-state">${t.status==='livre'?'Livre':t.status==='ocupada'?'Ocupada':esc(t.status||'Verificar')}</span><b>Mesa ${esc(t.numero)}</b>${t.status==='livre'?'':mesaTitularHTML(mesaTitulares.get(String(t.id)))}<span class="mesa-link">${t.status==='livre'?'Abrir atendimento +':'Ver comandas →'}</span></button>`).join('')||'<div class="table-empty">Nenhuma mesa encontrada. Altere a busca ou o filtro.</div>';
 }
 async function openWaiterTable(button,id){button.disabled=true;try{await openT(id)}catch(e){alert('Não foi possível abrir a mesa. '+e.message)}finally{button.disabled=false}}
 
@@ -312,6 +329,9 @@ function mesaApply(data,selected=data.selecionada){
   curC=current?.comanda||null;sitems=current?.itens||[];
   const table=tabs.find(t=>mesaIdEq(t.id,curT.id));
   if(table)table.status=mesaComandas.length?'ocupada':'livre';
+  const titular=mesaTitularNome(mesaComandas.map(x=>x.comanda));
+  if(titular)mesaTitulares.set(String(curT.id),titular);
+  else mesaTitulares.delete(String(curT.id));
   renderTables();
 }
 async function mesaOperation(run,message='Não foi possível concluir.'){
@@ -366,11 +386,15 @@ function runWaiterAction(action){
   if(menu)menu.open=false;
   return action();
 }
+const MESA_RODIZIO=[
+  {name:'Rodízio Adulto',category:'Rodízio',size:'Adulto',price:79.90},
+  {name:'Rodízio Criança',category:'Rodízio',size:'Criança',price:39.95}
+];
 function showT(){
   waiterCategory='';
   const categories=[...new Set(PRODUCTS.filter(p=>!kidsCombo(p)||kidsActive()).map(p=>p.category))];
   modal.innerHTML=`<div class="modalbg"><div class="modal waiter-modal" role="dialog" aria-modal="true" aria-labelledby="waiterTitle" data-mesa-pane="${waiterPane}">
-    <header class="waiter-top"><div class="waiter-titlebar"><button type="button" class="dark" onclick="closeM();load()">← Mesas</button><h2 id="waiterTitle">Mesa ${esc(curT.numero)}</h2>
+    <header class="waiter-top"><div class="waiter-titlebar"><button type="button" class="dark" onclick="closeM();load()">← Mesas</button><h2 id="waiterTitle">Mesa ${esc(curT.numero)}${mesaTitularHTML(mesaTitularNome(mesaComandas.map(x=>x.comanda)))}</h2>
       <details class="waiter-menu"><summary>Mais</summary><div class="waiter-menu-panel">
         ${mesaComandas.length>1?'<button class="ok" onclick="runWaiterAction(()=>closeTUI(true))">Pagar todas juntas</button>':''}
         <button class="dark" onclick="runWaiterAction(()=>chooseMesaComanda(mesaComandas.findIndex(x=>mesaIdEq(x.comanda.id,curC.id))))">Atualizar mesa</button>
@@ -385,6 +409,9 @@ function showT(){
       <button type="button" class="dark" data-waiter-pane="pedido" aria-controls="waiterOrder" onclick="setWaiterPane('pedido')">Pedido <span id="waiterCount"></span></button>
     </div>
     <div class="waiter-body"><section class="waiter-products" id="waiterProducts"><h3>Adicionar produtos</h3>
+      <fieldset class="waiter-rodizio"><legend>Rodízio por pessoa</legend><div class="waiter-rodizio-actions">
+        ${MESA_RODIZIO.map((p,i)=>`<button type="button" class="yellow" onclick="addMesaRodizio(${i})">+ ${esc(p.size)}<br>${money(p.price)}</button>`).join('')}
+      </div></fieldset>
       <input id="tq" class="waiter-search" type="search" aria-label="Buscar sabor ou produto" placeholder="Buscar sabor ou produto…" oninput="renderProducts('t')">
       <div class="waiter-product-tools"><select aria-label="Categoria de produtos" onchange="waiterCategory=this.value;renderProducts('t')"><option value="">Todas as categorias</option>${categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select><button type="button" class="dark" onclick="openHalfHalf('t')">Meio a meio</button></div>
       <div id="tp" class="products"></div></section>
@@ -400,6 +427,11 @@ function renderProducts(where){
   let q=(document.getElementById(where=='t'?'tq':'bq')?.value||'').toLowerCase(),el=document.getElementById(where=='t'?'tp':'bp');
   if(!el)return;
   el.innerHTML=PRODUCTS.filter(p=>(where!=='t'||!waiterCategory||p.category===waiterCategory)&&(!kidsCombo(p)||kidsActive())&&(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(q)).map(p=>`<div class="prod"><h4>${esc(p.name)}</h4><div class="small">${esc(p.category)}${kidsCombo(p)?"<br>"+esc(p.desc):""}</div>${p.broto!=null?`<div class="prodBtns"><button class="ok" onclick='addP(${JSON.stringify(p)},"Broto",${p.broto},"${where}")'>Broto ${money(p.broto)}</button><button class="yellow" onclick='addP(${JSON.stringify(p)},"Grande",${p.grande},"${where}")'>Grande ${money(p.grande)}</button></div>`:`<div class="prodBtns" style="grid-template-columns:1fr"><button class="ok" onclick='addP(${JSON.stringify(p)},"",${p.price||0},"${where}")'>Adicionar ${money(p.price||0)}</button></div>`}</div>`).join('')||'<div class="waiter-empty">Nenhum produto encontrado. Revise a busca ou a categoria.</div>';
+}
+
+async function addMesaRodizio(index){
+  const p=MESA_RODIZIO[index];
+  if(p) await addP(p,'',p.price,'t');
 }
 
 async function addP(p,size,price,w){
