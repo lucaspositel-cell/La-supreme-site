@@ -81,7 +81,7 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visib
 .mesa-titular small{display:block;color:var(--m);font-size:11px;margin-bottom:4px}
 .waiter-titlebar .mesa-titular{margin:4px 0 0;font:700 17px/1.2 system-ui,sans-serif}
 .waiter-search{width:100%}
-.waiter-product-tools{display:flex;gap:7px;margin:7px 0 10px}
+.waiter-product-tools{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 10px}
 .waiter-product-tools select{flex:1;min-width:0;min-height:44px;padding:8px 9px}
 .waiter-product-tools button{min-height:44px;white-space:nowrap;padding:8px 12px}
 .waiter-order .item .row button{flex-shrink:0}
@@ -413,7 +413,7 @@ function showT(){
         ${MESA_RODIZIO.map((p,i)=>`<button type="button" class="yellow" onclick="addMesaRodizio(${i})">+ ${esc(p.size)}<br>${money(p.price)}</button>`).join('')}
       </div></fieldset>
       <input id="tq" class="waiter-search" type="search" aria-label="Buscar sabor ou produto" placeholder="Buscar sabor ou produto…" oninput="renderProducts('t')">
-      <div class="waiter-product-tools"><select aria-label="Categoria de produtos" onchange="waiterCategory=this.value;renderProducts('t')"><option value="">Todas as categorias</option>${categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select><button type="button" class="dark" onclick="openHalfHalf('t')">Meio a meio</button></div>
+      <div class="waiter-product-tools"><select id="waiterCategorySelect" aria-label="Categoria de produtos" onchange="waiterCategory=this.value;renderProducts('t')"><option value="">Todas as categorias</option>${categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select><button type="button" class="yellow" onclick="showMesaBebidas()">Bebidas</button><button type="button" class="dark" onclick="openHalfHalf('t')">Meio a meio</button></div>
       <div id="tp" class="products"></div></section>
       <section class="waiter-order" id="waiterOrder"><h3>Itens da comanda</h3><div id="titems"></div></section>
     </div>
@@ -423,10 +423,17 @@ function showT(){
   setWaiterPane(waiterPane);renderProducts('t');renderTItems();
 }
 
+const MESA_BEBIDAS=[{"category": "Bebidas", "name": "Fanta Laranja Lata", "desc": "Refrigerante lata", "price": 7}, {"category": "Bebidas", "name": "Fanta Uva Lata", "desc": "Refrigerante lata", "price": 7}, {"category": "Bebidas", "name": "Suco de Laranja Natural · 1 litro", "desc": "Espremido na hora", "price": 21.9}, {"category": "Bebidas", "name": "Suco de Maracujá · 1 litro", "desc": "Feito com polpa", "price": 19.9}, {"category": "Bebidas", "name": "Suco de Abacaxi · 1 litro", "desc": "Feito com polpa", "price": 19.9}, {"category": "Bebidas", "name": "Suco de Morango · 1 litro", "desc": "Feito com polpa", "price": 19.9}, {"category": "Bebidas", "name": "Vinho Portada Winemaker's Selection 2022 · Garrafa 750 ml", "desc": "Vinho português", "price": 99.9}, {"category": "Bebidas", "name": "Vinho Portada Winemaker's Selection 2022 · Taça 150 ml", "desc": "Vinho português · Consumo local", "price": 22.9}];
+function showMesaBebidas(){
+  document.getElementById('tq').value='';
+  document.getElementById('waiterCategorySelect').value='Bebidas';
+  waiterCategory='Bebidas';
+  renderProducts('t');
+}
 function renderProducts(where){
-  let q=(document.getElementById(where=='t'?'tq':'bq')?.value||'').toLowerCase(),el=document.getElementById(where=='t'?'tp':'bp');
+  const q=mesaBusca(document.getElementById(where=='t'?'tq':'bq')?.value).replace(/\bhineken\b/g,'heineken'),el=document.getElementById(where=='t'?'tp':'bp');
   if(!el)return;
-  el.innerHTML=PRODUCTS.filter(p=>(where!=='t'||!waiterCategory||p.category===waiterCategory)&&(!kidsCombo(p)||kidsActive())&&(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(q)).map(p=>`<div class="prod"><h4>${esc(p.name)}</h4><div class="small">${esc(p.category)}${kidsCombo(p)?"<br>"+esc(p.desc):""}</div>${p.broto!=null?`<div class="prodBtns"><button class="ok" onclick='addP(${JSON.stringify(p)},"Broto",${p.broto},"${where}")'>Broto ${money(p.broto)}</button><button class="yellow" onclick='addP(${JSON.stringify(p)},"Grande",${p.grande},"${where}")'>Grande ${money(p.grande)}</button></div>`:`<div class="prodBtns" style="grid-template-columns:1fr"><button class="ok" onclick='addP(${JSON.stringify(p)},"",${p.price||0},"${where}")'>Adicionar ${money(p.price||0)}</button></div>`}</div>`).join('')||'<div class="waiter-empty">Nenhum produto encontrado. Revise a busca ou a categoria.</div>';
+  el.innerHTML=(where==='t'?[...PRODUCTS,...MESA_BEBIDAS]:PRODUCTS).filter(p=>(where!=='t'||!waiterCategory||p.category===waiterCategory)&&(!kidsCombo(p)||kidsActive())&&mesaBusca(p.name+' '+p.category+' '+p.desc).includes(q)).map(p=>`<div class="prod"><h4>${esc(p.name)}</h4><div class="small">${esc(p.category)}${kidsCombo(p)?"<br>"+esc(p.desc):""}</div>${p.broto!=null?`<div class="prodBtns"><button class="ok" onclick='addP(${esc(JSON.stringify(p))},"Broto",${p.broto},"${where}")'>Broto ${money(p.broto)}</button><button class="yellow" onclick='addP(${esc(JSON.stringify(p))},"Grande",${p.grande},"${where}")'>Grande ${money(p.grande)}</button></div>`:`<div class="prodBtns" style="grid-template-columns:1fr"><button class="ok" onclick='addP(${esc(JSON.stringify(p))},"",${p.price||0},"${where}")'>Adicionar ${money(p.price||0)}</button></div>`}</div>`).join('')||'<div class="waiter-empty">Nenhum produto encontrado. Revise a busca ou a categoria.</div>';
 }
 
 async function addMesaRodizio(index){
